@@ -1,3 +1,4 @@
+
 # 🚦 Traffic Sign Classification Using PyTorch CNN
 
 A deep learning project that classifies traffic signs into 43 different categories using a Convolutional Neural Network (CNN) implemented with **PyTorch**.
@@ -75,37 +76,37 @@ The project uses a custom Convolutional Neural Network consisting of three convo
 
 ```text
 Input Image (3 × 64 × 64)
-         |
-         v
+        |
+        v
 Convolution Block 1
-   3 → 32 → 32
-         |
-      MaxPool
-         |
-         v
+  3 → 32 → 32
+        |
+     MaxPool
+        |
+        v
 Convolution Block 2
-  32 → 64 → 64
-         |
-      MaxPool
-         |
-         v
+ 32 → 64 → 64
+        |
+     MaxPool
+        |
+        v
 Convolution Block 3
- 64 → 128 → 128
-         |
-      MaxPool
-         |
-         v
+64 → 128 → 128
+        |
+     MaxPool
+        |
+        v
 Adaptive Average Pooling
-         |
-         v
+        |
+        v
 Fully Connected Layer
-      128 → 256
-         |
-         v
+     128 → 256
+        |
+        v
 Output Layer
-      256 → 43
-         |
-         v
+     256 → 43
+        |
+        v
 Predicted Traffic Sign Class
 ```
 
@@ -251,6 +252,7 @@ traffic-sign-classifier/
 ├── model.py
 ├── train.py
 ├── evaluate.py
+├── predict.py
 │
 ├── requirements.txt
 ├── README.md
@@ -262,7 +264,8 @@ traffic-sign-classifier/
 ├── plots/
 │   ├── training_curves.png
 │   ├── confusion_matrix.png
-│   └── class_accuracy.png
+│   ├── class_accuracy.png
+│   └── prediction output.jpg
 │
 ├── results/
 │   └── classification_report.txt
@@ -283,3 +286,41 @@ Potential extensions to this project include:
 - Improving generalisation through advanced data augmentation.
 - Building a real-time traffic sign detection and classification application.
 - Deploying the trained model through a web interface.
+
+---
+
+## 🔎 External Image Prediction
+
+The project also includes a `predict.py` script that allows the trained CNN model to classify external traffic sign images.
+
+To verify this functionality, an external **STOP sign** image was tested using the trained model.
+
+### Prediction Output
+
+The model correctly identified the STOP sign as **class 14**, with a confidence score of **99.97%**.
+
+```text
+TRAFFIC SIGN CLASSIFIER
+-----------------------
+Predicted class: 14
+Confidence: 99.97 %
+Actual class: 14
+Prediction: CORRECT
+Accuracy: 100%
+```
+
+### Prediction Screenshot
+
+![External STOP Sign Prediction](<plots/prediction output.jpg>)
+
+The model successfully classified the external STOP sign image. The 100% accuracy displayed here refers only to this single labelled image. The official GTSRB test accuracy remains **98.20%**.
+
+### Running External Image Prediction
+
+Place an image named `stop.jpg` in the main project directory and run:
+
+```bash
+py predict.py
+```
+
+The script loads the saved model, processes the external image, and displays the predicted class and confidence score.
