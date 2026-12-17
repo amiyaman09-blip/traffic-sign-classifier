@@ -1,3 +1,4 @@
+
 # 🚦 Traffic Sign Classification Using PyTorch CNN
 
 A deep learning project that classifies traffic signs into 43 different categories using a Convolutional Neural Network (CNN) implemented with **PyTorch**.
@@ -310,7 +311,7 @@ Accuracy: 100%
 
 The following screenshot shows the model's prediction for an external STOP sign image.
 
-![External STOP Sign Prediction](plots/prediction%20output.jpg)
+![External STOP Sign Prediction](./plots/prediction_output.jpg)
 
 The model successfully classified the external STOP sign image. The 100% accuracy displayed here refers only to this single labelled image. The official GTSRB test accuracy remains **98.20%**.
 
